@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheets" href="tube.css">
+</head>
+<style>
+    body{
+    font-family: Arial,sans-serif;
+    background-color: #121212;
+    color: #fff;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: stretch;
+    align-items: stretch;
+    min-height: 100vh;
+
+    
+}
+.movie-card{
+    background: linear-gradient(135deg,#1e1e1e,#2d2d2d);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    overflow: hidden;
+    width: 250px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    flex-grow: 1;
+}
+.movie-card:hover{
+    transform: translateY(-5PX);
+    box-shadow: 0 8px 30px rgba(255,107,107,0.3);
+}
+.poster{
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    flex-grow: 1;
+}
+.card-content{
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.title{
+    margin: 0 0 10px 0;
+    font-size: 1.2em;
+    color: #fff;
+}
+.rating{
+    font-size: 0.9em;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+.genre{
+    font-size: 0.85em;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+.description{
+    font-size: 0.9em;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    flex-grow: 0;
+}
+.watch-btn{
+    background: linear-gradient(135deg, #ee5a52, #ff6b6b);
+    color: #fff;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+.watch-btn a{
+    color: white;
+    font-weight: bold;
+    text-decoration: none;   
+}
+.movies-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-grow: 1;
+}
+.layout{
+    display: flex;
+    flex-wrap: wrap;
+}
+.radio{
+    display: none;
+}
+label{
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s ease,box-shadow 0.2s ease;
+    position: relative;
+}
+.rating input:checked ~ label,
+.rating:not(:hover)input:checked ~ label{
+    color: gold;
+}
+nav{
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: background 0.3s ease;
+        }
+        nav.scrolled{
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul{
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+        nav li{
+            margin: 0 20px;
+        }
+        nav a{
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        nav.scrolled a{
+            color: #333;
+        }
+        nav a:hover{
+            color: #ffd700;
+        }
+        .emma{
+        color: red;
+        font-style: oblique;
+        font-weight: 1000;
+        }
+</style>
+<body>
+    <nav>
+        <ul><div class="emma">FIDELE MOVIE HUB</div>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="project.html">PROJECT</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+<div class="layout">
+    <div class="movie-card">
+        <img src="atlas.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="atlas.html">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="atlas.html">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="venom.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="aladin.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="blackpanther.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="croods.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="havoc.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="ironman.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="johnwick.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="mortalengines.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="strike.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="woman.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+    <div class="movie-card">
+        <img src="eanzo.jpg" alt="this is the image" class="poster">
+        <div class="card-content">
+            <h3 class="title">inception</h3>
+            <div class="rating">8.8/10</div>
+            <p>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+                <input type="radio" class="radio">
+                <label class="star">&#9733</label>
+            </p>
+            <p class="genre">sci-fi,Action</p>
+            <p class="description">A thief who steals corporate secretes through 
+                dream-sharing technology is given the inverse task of planting
+                an idea into the mind of a CEO
+            </p>
+            <button class="watch-btn"><a href="#">Watch trailer</a></button><br \>
+            <button class="watch-btn"><a href="#">Watch now</a></button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
